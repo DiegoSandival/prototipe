@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portales Rituales</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-scene="identity">
+    <div class="noise" aria-hidden="true"></div>
+
+    <div id="portalTransition" class="portal-transition" aria-hidden="true">
+        <div class="portal-transition__halo"></div>
+        <div class="portal-transition__core"></div>
+        <p id="portalTransitionLabel" class="portal-transition__label">Abriendo escena</p>
+    </div>
+
+    <div class="app-shell">
+        <header class="topbar panel">
+            <div>
+                <p class="eyebrow">Prototipo Nuevo</p>
+                <h1>Portales Rituales</h1>
+            </div>
+            <div class="topbar__status">
+                <span id="statusText" class="status-pill">Genera tu identidad para encender el primer portal.</span>
+                <span id="sceneName" class="status-pill">Escena: Forja de llave</span>
+            </div>
+        </header>
+
+        <aside class="identity-chip panel" id="identityChip">
+            <div class="identity-chip__head">
+                <div id="identitySigil" class="identity-sigil">?</div>
+                <div>
+                    <p class="eyebrow">Actor local</p>
+                    <h2 id="identityTitle">Sin identidad</h2>
+                    <p id="identitySubtitle" class="small-copy">La llave se genera en este dispositivo.</p>
+                </div>
+            </div>
+            <div class="identity-chip__meta">
+                <span id="creditText">0 creditos</span>
+                <span id="unlockText">1 escena activa</span>
+            </div>
+            <div class="identity-chip__actions">
+                <button id="exportIdentityButton" class="ghost-button" disabled>Exportar llave</button>
+            </div>
+        </aside>
+
+        <main class="scene-stage">
+            <section class="scene scene--active scene--identity" data-scene="identity">
+                <div class="scene__hero panel panel--hero">
+                    <p class="eyebrow">Escena 1</p>
+                    <h2>Forja de llave</h2>
+                    <p class="scene-copy">Esta escena vive sola. No comparte altar, vaults ni taller. Primero existe la llave, luego todo lo demas.</p>
+                    <div class="scene-portals">
+                        <button class="portal-card portal-card--dormant" data-go-scene="play">
+                            <span class="portal-card__ring"></span>
+                            <span class="portal-card__label">Camara del pulso</span>
+                            <span class="portal-card__meta">Dormida hasta tener identidad</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scene__panel panel">
+                    <div class="scene-form">
+                        <label class="field">
+                            <span>Nombre ritual</span>
+                            <input id="identityNameInput" type="text" maxlength="18" placeholder="Ej. Neon Pilgrim">
+                        </label>
+
+                        <div>
+                            <p class="field-label">Sello visible</p>
+                            <div id="sigilGrid" class="sigil-grid"></div>
+                        </div>
+
+                        <button id="generateIdentityButton" class="primary-button">Generar identidad</button>
+                        <p class="small-copy">La llave se guarda en local y se puede exportar. No es una cuenta tradicional.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="scene scene--play" data-scene="play" aria-hidden="true">
+                <div class="scene__hero panel panel--hero">
+                    <p class="eyebrow">Escena 2</p>
+                    <h2>Camara del pulso</h2>
+                    <p class="scene-copy">La escena cambia completa. Aqui solo existen el pulso, el marcador y la recompensa. Nada de vaults, nada de forja.</p>
+                    <div class="scene-portals scene-portals--two">
+                        <button class="portal-card" data-go-scene="identity">
+                            <span class="portal-card__ring"></span>
+                            <span class="portal-card__label">Volver a la llave</span>
+                            <span class="portal-card__meta">Revisar identidad</span>
+                        </button>
+                        <button class="portal-card portal-card--dormant" data-go-scene="support">
+                            <span class="portal-card__ring"></span>
+                            <span class="portal-card__label">Atrio de vaults</span>
+                            <span class="portal-card__meta">Se abre al ganar creditos</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scene__panel panel">
+                    <div class="metric-row">
+                        <div class="metric-card">
+                            <span>Recompensa de ronda</span>
+                            <strong id="playRewardText">120 creditos</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Estado</span>
+                            <strong id="playHitsText">0 / 3 aciertos</strong>
+                        </div>
+                    </div>
+
+                    <div class="pulse-board">
+                        <div class="pulse-board__halo"></div>
+                        <div class="pulse-track">
+                            <div class="pulse-window"></div>
+                            <div id="pulseMarker" class="pulse-marker"></div>
+                        </div>
+                        <p id="pulseStatusText" class="panel-copy">Inicia la ronda y atrapa el pulso cuando entre en la zona ambar.</p>
+                        <div class="button-row">
+                            <button id="startPulseButton" class="primary-button">Iniciar ronda</button>
+                            <button id="catchPulseButton" class="secondary-button" disabled>Atrapar pulso</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="scene scene--support" data-scene="support" aria-hidden="true">
+                <div class="scene__hero panel panel--hero">
+                    <p class="eyebrow">Escena 3</p>
+                    <h2>Atrio de vaults</h2>
+                    <p class="scene-copy">Esta zona existe por separado para trabajar los vaults sin mezclar otras acciones. Solo soporte manual y seleccion de destino.</p>
+                    <div class="scene-portals scene-portals--two">
+                        <button class="portal-card" data-go-scene="play">
+                            <span class="portal-card__ring"></span>
+                            <span class="portal-card__label">Regresar al pulso</span>
+                            <span class="portal-card__meta">Cargar mas creditos</span>
+                        </button>
+                        <button class="portal-card" data-go-scene="forge">
+                            <span class="portal-card__ring"></span>
+                            <span class="portal-card__label">Ir al taller</span>
+                            <span class="portal-card__meta">Forjar dentro del vault</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scene__panel panel panel--tall">
+                    <div class="metric-row">
+                        <div class="metric-card">
+                            <span>Vault activo</span>
+                            <strong id="supportVaultName">Anime Vault</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Creditos disponibles</span>
+                            <strong id="supportCreditsText">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="vault-list" id="supportVaultList"></div>
+
+                    <label class="field">
+                        <span>Cantidad a entregar</span>
+                        <input id="supportAmountInput" type="range" min="10" max="10" step="10" value="10">
+                    </label>
+                    <div class="range-readout">
+                        <span>Entrega actual</span>
+                        <strong id="supportAmountText">10</strong>
+                    </div>
+
+                    <button id="deliverSupportButton" class="primary-button" disabled>Entregar creditos</button>
+                </div>
+            </section>
+
+            <section class="scene scene--forge" data-scene="forge" aria-hidden="true">
+                <div class="scene__hero panel panel--hero">
+                    <p class="eyebrow">Escena 4</p>
+                    <h2>Taller de injerto</h2>
+                    <p class="scene-copy">Taller independiente. Aqui solo se elige vault, se paga el costo y se injerta un nuevo objeto.</p>
+                    <div class="scene-portals scene-portals--two">
+                        <button class="portal-card" data-go-scene="support">
+                            <span class="portal-card__ring"></span>
+                            <span class="portal-card__label">Volver al atrio</span>
+                            <span class="portal-card__meta">Reasignar soporte</span>
+                        </button>
+                        <button class="portal-card" data-go-scene="play">
+                            <span class="portal-card__ring"></span>
+                            <span class="portal-card__label">Recargar creditos</span>
+                            <span class="portal-card__meta">Volver a jugar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="scene__panel panel panel--tall">
+                    <div class="metric-row">
+                        <div class="metric-card">
+                            <span>Vault de trabajo</span>
+                            <strong id="forgeVaultName">Anime Vault</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span>Costo</span>
+                            <strong>40 creditos</strong>
+                        </div>
+                    </div>
+
+                    <div class="vault-list vault-list--compact" id="forgeVaultList"></div>
+
+                    <label class="field">
+                        <span>Nombre del objeto</span>
+                        <input id="forgeNameInput" type="text" maxlength="18" placeholder="Ej. Solar Ronin">
+                    </label>
+
+                    <label class="field">
+                        <span>Emoji insignia</span>
+                        <input id="forgeEmojiInput" type="text" maxlength="2" value="*">
+                    </label>
+
+                    <button id="forgeButton" class="secondary-button" disabled>Forjar nuevo objeto</button>
+
+                    <div class="forge-log panel panel--inner">
+                        <div class="forge-log__head">
+                            <span>Objetos dentro del vault</span>
+                            <strong id="forgeObjectCount">0</strong>
+                        </div>
+                        <div id="forgeObjectList" class="object-list"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="portal-dock panel" aria-label="Navegacion de escenas">
+            <button class="dock-portal dock-portal--active" data-go-scene="identity">
+                <span class="dock-portal__gem"></span>
+                <span class="dock-portal__label">Llave</span>
+            </button>
+            <button class="dock-portal dock-portal--locked" data-go-scene="play">
+                <span class="dock-portal__gem"></span>
+                <span class="dock-portal__label">Pulso</span>
+            </button>
+            <button class="dock-portal dock-portal--locked" data-go-scene="support">
+                <span class="dock-portal__gem"></span>
+                <span class="dock-portal__label">Vaults</span>
+            </button>
+            <button class="dock-portal dock-portal--locked" data-go-scene="forge">
+                <span class="dock-portal__gem"></span>
+                <span class="dock-portal__label">Taller</span>
+            </button>
+        </nav>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

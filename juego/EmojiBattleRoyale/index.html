@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Battle Royale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <main class="layout">
+        <section class="arena-wrap panel">
+            <canvas id="arenaCanvas" aria-label="Battle royale de emojis"></canvas>
+
+            <div class="hud">
+                <div class="hud-line">
+                    <span id="roundText">Partida 1</span>
+                    <span id="aliveText">Vivos 0</span>
+                    <span id="timerText">00:00</span>
+                </div>
+                <div class="hud-line muted">
+                    <span id="stormText">Tormenta: tranquila</span>
+                    <span id="leaderText">Lider: --</span>
+                </div>
+            </div>
+
+            <div id="winnerBanner" class="winner"></div>
+        </section>
+
+        <aside class="side">
+            <section class="panel card">
+                <h2>Ranking IA</h2>
+                <div id="board" class="board"></div>
+            </section>
+
+            <section class="panel card logs-card">
+                <h2>Eventos</h2>
+                <ol id="logs"></ol>
+            </section>
+        </aside>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical 3D Paint (Vanilla)</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            font-family: monospace;
+        }
+        canvas {
+            display: block;
+            width: 100vw;
+            height: 100vh;
+        }
+        .ui-panel {
+            position: absolute;
+            background: rgba(10, 20, 15, 0.85);
+            color: #44ffaa;
+            border: 1px solid #44ffaa;
+            padding: 15px;
+            border-radius: 6px;
+            z-index: 100;
+            box-shadow: 0 0 10px rgba(68, 255, 170, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        #settingsMenu {
+            display: none;
+            top: 20px;
+            right: 20px;
+        }
+        #settingsMenu h3 {
+            margin: 0 0 15px 0;
+            text-align: center;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #settingsMenu label {
+            display: flex;
+            justify-content: space-between;
+            align-margin: center;
+            margin-bottom: 10px;
+            font-size: 12px;
+        }
+        #settingsMenu input {
+            width: 60px;
+            background: #000;
+            color: #fff;
+            border: 1px solid #44ffaa;
+            text-align: center;
+            outline: none;
+        }
+        #settingsMenu input:focus {
+            background: #113322;
+        }
+        #universePanel {
+            top: 20px;
+            left: 20px;
+            width: 360px;
+            max-height: calc(100vh - 40px);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .panelHeader {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .panelHeader h3 {
+            margin: 0;
+            font-size: 13px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .panelHeader span {
+            color: #9fdcc2;
+            font-size: 11px;
+        }
+        #universeContent {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+            min-height: 0;
+        }
+        .panelSection {
+            border: 1px solid rgba(68, 255, 170, 0.25);
+            background: rgba(0, 0, 0, 0.28);
+            border-radius: 4px;
+            padding: 10px;
+        }
+        .panelSection h4 {
+            margin: 0 0 8px 0;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #9fdcc2;
+        }
+        #universeTree {
+            max-height: 320px;
+            overflow: auto;
+            padding-right: 6px;
+        }
+        .treeNode {
+            margin: 2px 0;
+        }
+        .treeNodeRow {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            width: 100%;
+            padding: 5px 6px;
+            border: 0;
+            background: transparent;
+            color: inherit;
+            text-align: left;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .treeNodeRow:hover {
+            background: rgba(68, 255, 170, 0.08);
+        }
+        .treeNodeRow.isSelected {
+            background: rgba(68, 255, 170, 0.18);
+            box-shadow: inset 0 0 0 1px rgba(68, 255, 170, 0.35);
+        }
+        .treeIndent {
+            flex: 0 0 auto;
+            width: 10px;
+            height: 1px;
+        }
+        .treeType {
+            color: #9fdcc2;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            min-width: 52px;
+        }
+        .treeName {
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .treeState {
+            color: #6b8f7d;
+            font-size: 10px;
+        }
+        .inspectorGrid {
+            display: grid;
+            grid-template-columns: 74px minmax(0, 1fr);
+            gap: 8px;
+            align-items: center;
+            font-size: 12px;
+        }
+        .inspectorGrid input,
+        .inspectorGrid textarea {
+            width: 100%;
+            background: #020503;
+            color: #d8ffe8;
+            border: 1px solid rgba(68, 255, 170, 0.4);
+            border-radius: 4px;
+            padding: 6px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+        .inspectorGrid textarea {
+            min-height: 88px;
+            resize: vertical;
+        }
+        .inspectorMeta {
+            font-size: 11px;
+            color: #9fdcc2;
+            line-height: 1.5;
+        }
+        .inspectorActions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 10px;
+        }
+        .inspectorActions button {
+            border: 1px solid rgba(68, 255, 170, 0.45);
+            background: rgba(0, 0, 0, 0.35);
+            color: #d8ffe8;
+            padding: 6px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 11px;
+        }
+        .inspectorActions button:hover {
+            background: rgba(68, 255, 170, 0.12);
+        }
+        .inspectorEmpty {
+            font-size: 12px;
+            color: #9fdcc2;
+        }
+    </style>
+    <!-- Import map for Three.js so we can use vanilla ES modules -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+            }
+        }
+    </script>
+</head>
+<body>
+    <div id="universePanel" class="ui-panel">
+        <div class="panelHeader">
+            <h3>Universe Nerve Tree</h3>
+            <span id="universeStats">0 nodes</span>
+        </div>
+        <div id="universeContent">
+            <section class="panelSection">
+                <h4>Hierarchy</h4>
+                <div id="universeTree"></div>
+            </section>
+            <section class="panelSection">
+                <h4>Inspector</h4>
+                <div id="universeInspector"></div>
+            </section>
+        </div>
+    </div>
+    <div id="settingsMenu" class="ui-panel">
+        <h3>Alquimia de la Cámara</h3>
+        <label>Zoom Speed: <input type="number" step="0.1" min="0" id="inpZoom" value="0.3"></label>
+        <label>Pan Speed: <input type="number" step="0.1" min="0" id="inpPan" value="0.4"></label>
+        <label>Rotate Speed: <input type="number" step="0.1" min="0" id="inpRotate" value="1.0"></label>
+        <label>Damping F.: <input type="number" step="0.01" min="0.01" id="inpDamping" value="0.05"></label>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+</body>
+</html>

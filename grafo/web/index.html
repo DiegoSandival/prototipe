@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Supergrafo</title>
+    <link rel="stylesheet" href="/styles/app.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.176.0/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.176.0/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <div id="scene-root"></div>
+
+      <section class="hud hud-top">
+        <div class="panel panel-compact brand-panel">
+          <span class="brand-title">Supergrafo</span>
+          <span class="brand-subtitle">wireframe hierarchy editor</span>
+        </div>
+
+        <div class="panel panel-compact breadcrumbs-panel">
+          <div id="breadcrumbs">/</div>
+        </div>
+
+        <div class="panel panel-compact status-panel">
+          <div id="selection-summary">Sin seleccion</div>
+          <div id="selection-hints">Click: seleccionar · Doble click: enfocar/renombrar</div>
+        </div>
+      </section>
+
+      <section class="hud hud-side">
+        <div class="panel axis-panel">
+          <div class="panel-title">Eje activo</div>
+          <div id="axis-gizmo" class="axis-gizmo"></div>
+        </div>
+
+        <div class="panel help-panel">
+          <div class="panel-title">Atajos</div>
+          <ul>
+            <li>Click derecho: menu contextual</li>
+            <li>A: crear hijo</li>
+            <li>Delete: borrar nodo</li>
+            <li>R: renombrar</li>
+            <li>F: enfocar</li>
+            <li>C: copiar direccion</li>
+            <li>V: pegar direccion para navegar</li>
+            <li>G: centrar arbol</li>
+            <li>X/Y/Z: cambiar eje</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="hud hud-bottom">
+        <div class="panel panel-compact path-panel">
+          <label for="path-input">Direccion</label>
+          <input id="path-input" type="text" placeholder="/raiz/rama/nodo" autocomplete="off" />
+          <button id="go-to-path" type="button">Ir</button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" aria-live="polite"></div>
+
+      <div id="context-menu" class="context-menu hidden" role="menu"></div>
+      <input id="import-file" type="file" accept="application/json" hidden />
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+  </html>

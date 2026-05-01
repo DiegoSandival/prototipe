@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>Paloma Pop</title>
+  <meta name="theme-color" content="#87d6ff" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hud" aria-label="Marcador del juego">
+      <div class="hud-card">
+        <span class="hud-label">Puntos</span>
+        <strong id="score">0</strong>
+      </div>
+      <div class="hud-card hud-card-center">
+        <span class="hud-label">Combo</span>
+        <strong id="combo">x1</strong>
+      </div>
+      <div class="hud-card">
+        <span class="hud-label">Tiempo</span>
+        <strong id="time">60</strong>
+      </div>
+    </section>
+
+    <section class="playfield-wrap">
+      <canvas id="game" width="540" height="960" aria-label="Juego de la paloma"></canvas>
+
+      <div class="overlay top-overlay">
+        <div class="brand-pill">🕊️ Paloma Pop</div>
+        <button id="pauseButton" class="icon-button" type="button" aria-label="Pausar o reanudar juego">⏯️</button>
+      </div>
+
+      <div class="overlay intro-overlay" id="startOverlay">
+        <div class="panel">
+          <p class="eyebrow">Modo vertical</p>
+          <h1>Ensucia la ciudad desde el cielo</h1>
+          <p>
+            Toca <strong>Volar</strong> para mantener a la paloma en el aire y usa <strong>Popó</strong>
+            para castigar a los peatones que pasan abajo.
+          </p>
+          <p class="mini-tips">Si haces impactos seguidos, sube el combo y sumas más puntos.</p>
+          <button id="startButton" class="primary-button" type="button">Empezar partida</button>
+        </div>
+      </div>
+
+      <div class="overlay end-overlay hidden" id="endOverlay">
+        <div class="panel">
+          <p class="eyebrow">Fin de partida</p>
+          <h2 id="endTitle">La plaza sobrevivió...</h2>
+          <p id="endSummary">Tu paloma dejó huella.</p>
+          <button id="restartButton" class="primary-button" type="button">Jugar otra vez</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Controles táctiles">
+      <button id="flyButton" class="control-button fly" type="button">🪽 Volar</button>
+      <button id="poopButton" class="control-button poop" type="button">💩 Popó</button>
+    </section>
+  </main>
+
+  <script src="./game.js"></script>
+</body>
+</html>

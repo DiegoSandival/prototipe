@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Observatorio Vivo</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="grain" aria-hidden="true"></div>
+    <canvas id="sceneCanvas" aria-label="Observatorio tridimensional del leaderboard"></canvas>
+
+    <div class="hud-shell">
+        <header class="top-ribbon">
+            <div>
+                <p class="eyebrow">Observatorio Vivo</p>
+                <h1>Archivo ceremonial de apoyos</h1>
+            </div>
+            <div class="world-pulse">
+                <span id="worldStatus">Primero genera tu identidad. Todo lo demás está sellado.</span>
+                <span id="worldSeason">Protocolo de encendido</span>
+            </div>
+        </header>
+
+        <aside id="identityWidget" class="identity-widget expanded">
+            <div class="identity-head">
+                <div id="avatarBadge" class="avatar-badge">?</div>
+                <div class="identity-copy">
+                    <p class="eyebrow">Tu llave local</p>
+                    <h2 id="identityName">Aún sin identidad</h2>
+                    <p id="identityHint" class="small-copy">Genera una identidad local. Si te importa conservar tu historia, luego podrás exportar tus llaves.</p>
+                </div>
+            </div>
+
+            <div class="identity-meta">
+                <span id="creditLabel">0 créditos</span>
+                <span id="identityState">Sin activar</span>
+            </div>
+
+            <div class="identity-actions">
+                <button id="identityToggle" class="ghost-button">Contraer</button>
+                <button id="exportKeysButton" class="ghost-button" disabled>Exportar llaves</button>
+            </div>
+        </aside>
+
+        <section class="step-rail" aria-label="Pasos de interacción">
+            <button class="step-pill active" data-zone="identity">
+                <span class="step-index">1</span>
+                <span>Identidad</span>
+            </button>
+            <button class="step-pill locked" data-zone="play">
+                <span class="step-index">2</span>
+                <span>Juego</span>
+            </button>
+            <button class="step-pill locked" data-zone="support">
+                <span class="step-index">3</span>
+                <span>Entrega</span>
+            </button>
+            <button class="step-pill locked" data-zone="forge">
+                <span class="step-index">4</span>
+                <span>Forja</span>
+            </button>
+        </section>
+
+        <section class="context-shell panel">
+            <div class="context-heading">
+                <p id="contextKicker" class="eyebrow">Paso 1</p>
+                <h3 id="contextTitle">Genera tu identidad local</h3>
+                <p id="contextBlurb" class="panel-copy">Nada se activa hasta que exista una identidad criptográfica local. No pedimos nombre real ni cuenta tradicional.</p>
+                <p id="sceneHint" class="scene-hint">Toca una gema o usa la barra inferior para cruzar a otra escena desbloqueada.</p>
+            </div>
+
+            <div id="contextBody" class="context-body"></div>
+        </section>
+    </div>
+
+    <template id="identityTemplate">
+        <div class="stack stack-identity">
+            <label class="field">
+                <span>Nombre ritual</span>
+                <input id="identityNameInput" type="text" maxlength="18" placeholder="Ej. Neon Pilgrim">
+            </label>
+
+            <div class="avatar-grid" id="avatarGrid"></div>
+
+            <button id="generateIdentityButton" class="primary-button">Generar identidad</button>
+            <p class="small-copy">La llave vive en tu navegador. Podrás exportarla cuando ya exista una identidad activa.</p>
+        </div>
+    </template>
+
+    <template id="playTemplate">
+        <div class="stack stack-play">
+            <div class="metric-bar">
+                <span>Créditos listos para recoger</span>
+                <strong id="playRewardPreview">0</strong>
+            </div>
+
+            <p class="panel-copy">Mini juego de demostración: atrapa el pulso cuando el marcador entre en la zona ámbar. Completa 3 aciertos para forjar créditos.</p>
+
+            <div class="minigame-card">
+                <div class="pulse-track">
+                    <div class="pulse-window"></div>
+                    <div id="pulseMarker" class="pulse-marker"></div>
+                </div>
+                <div class="minigame-stats">
+                    <span id="pulseRound">Aciertos: 0/3</span>
+                    <span id="pulseStatus">Pulsa iniciar para cargar el prisma.</span>
+                </div>
+                <div class="button-row">
+                    <button id="startPulseGame" class="primary-button">Iniciar ronda</button>
+                    <button id="catchPulseButton" class="secondary-button" disabled>Atrapar pulso</button>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="supportTemplate">
+        <div class="stack stack-support">
+            <p class="panel-copy">Los créditos no alteran nada al jugar. Solo aquí se convierten en apoyo real. Primero enfoca un objeto disponible y después entrega la cantidad deseada.</p>
+
+            <div class="metric-bar">
+                <span>Objeto enfocado</span>
+                <strong id="supportTargetLabel">Sin objetivo</strong>
+            </div>
+
+            <div class="metric-bar">
+                <span>Créditos disponibles</span>
+                <strong id="supportWalletLabel">0</strong>
+            </div>
+
+            <label class="field">
+                <span>Cantidad a entregar</span>
+                <input id="supportAmountInput" type="range" min="10" max="10" step="10" value="10">
+            </label>
+            <div class="range-readout">
+                <span>Entrega actual</span>
+                <strong id="supportAmountText">10</strong>
+            </div>
+
+            <div class="collection" id="supportTargetList"></div>
+            <button id="deliverCreditsButton" class="primary-button" disabled>Entregar créditos</button>
+        </div>
+    </template>
+
+    <template id="forgeTemplate">
+        <div class="stack stack-forge">
+            <p class="panel-copy">La forja consume créditos y crea un nuevo slot dentro del ranking que tengas enfocado. Aquí es donde se entiende que un ranking también puede contener otros objetos.</p>
+
+            <div class="metric-bar">
+                <span>Costo de invocación</span>
+                <strong id="forgeCostLabel">40 créditos</strong>
+            </div>
+
+            <div class="metric-bar">
+                <span>Ranking enfocado</span>
+                <strong id="forgeTargetLabel">Sin ranking activo</strong>
+            </div>
+
+            <label class="field">
+                <span>Nombre del nuevo slot</span>
+                <input id="forgeNameInput" type="text" maxlength="18" placeholder="Ej. Neon Samurai">
+            </label>
+
+            <label class="field">
+                <span>Emoji insignia</span>
+                <input id="forgeEmojiInput" type="text" maxlength="2" value="✨">
+            </label>
+
+            <button id="forgeObjectButton" class="secondary-button" disabled>Crear nuevo objeto</button>
+        </div>
+    </template>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

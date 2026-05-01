@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arbol Hibrido</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="control-panel">
+      <div class="panel-brand">
+        <p class="eyebrow">Three.js + Go</p>
+        <h1>Editor de arbol 3D</h1>
+        <p class="panel-copy">Modelo hibrido: nodos solidos, lineas dinamicas y temas intercambiables sin tocar la estructura del arbol.</p>
+      </div>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Nodo activo</h2>
+          <span class="mono-pill" id="node-count">0 nodos</span>
+        </div>
+        <label class="field">
+          <span>Etiqueta</span>
+          <input id="node-label-input" type="text" placeholder="Nombre del nodo">
+        </label>
+        <div class="button-row compact-row">
+          <button id="rename-btn" class="primary">Renombrar</button>
+          <button id="focus-btn">Enfocar</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">ID</span>
+            <strong id="node-id">-</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Profundidad</span>
+            <strong id="node-depth">-</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Hijos</span>
+            <strong id="node-children">-</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Portapapeles</span>
+            <strong id="clipboard-status">vacio</strong>
+          </div>
+        </div>
+        <label class="field">
+          <span>Direccion</span>
+          <input id="address-output" type="text" readonly>
+        </label>
+        <div class="button-row compact-row">
+          <button id="copy-address-btn">Copiar direccion</button>
+          <button id="copy-id-btn">Copiar ID</button>
+        </div>
+        <div class="breadcrumb" id="breadcrumb"></div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Edicion</h2>
+        </div>
+        <div class="button-grid">
+          <button id="add-child-btn" class="primary">Agregar hijo</button>
+          <button id="add-sibling-btn">Agregar hermano</button>
+          <button id="move-up-btn">Subir</button>
+          <button id="move-down-btn">Bajar</button>
+          <button id="delete-btn" class="danger">Eliminar rama</button>
+          <button id="focus-root-btn">Ir a raiz</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Portapapeles estructural</h2>
+        </div>
+        <div class="button-grid">
+          <button id="copy-branch-btn">Copiar rama</button>
+          <button id="cut-branch-btn">Cortar rama</button>
+          <button id="paste-branch-btn" class="primary">Pegar en nodo activo</button>
+          <button id="undo-btn">Deshacer</button>
+          <button id="redo-btn">Rehacer</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Navegacion</h2>
+        </div>
+        <label class="field">
+          <span>Saltar por direccion o ID</span>
+          <input id="jump-input" type="text" placeholder="root/n1/n4 o n4">
+        </label>
+        <div class="button-row compact-row">
+          <button id="jump-btn" class="primary">Ir</button>
+          <button id="back-btn">Atras</button>
+          <button id="forward-btn">Adelante</button>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Visual</h2>
+        </div>
+        <label class="field">
+          <span>Estilo</span>
+          <select id="style-select">
+            <option value="hybrid">Hibrido</option>
+            <option value="wireframe">Wireframe</option>
+            <option value="skeleton">Skeleton</option>
+            <option value="depthHeatmap">Depth heatmap</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Etiquetas</span>
+          <select id="labels-select">
+            <option value="focus">Seleccion + ruta</option>
+            <option value="all">Todas</option>
+            <option value="off">Ocultas</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="panel-section">
+        <div class="section-header">
+          <h2>Persistencia</h2>
+        </div>
+        <div class="button-grid">
+          <button id="export-btn">Exportar JSON</button>
+          <button id="import-btn">Importar JSON</button>
+          <button id="reset-btn">Reset demo</button>
+        </div>
+        <input id="import-input" type="file" accept="application/json" hidden>
+      </section>
+    </aside>
+
+    <main class="viewport-panel">
+      <div class="viewport-chrome">
+        <div class="hud-card">
+          <span class="hud-token" id="style-pill">Hibrido</span>
+          <span class="hud-token" id="selection-pill">sin seleccion</span>
+        </div>
+        <div class="hud-help">clic: seleccionar · doble clic: enfocar · rueda: zoom · ctrl/cmd+c/x/v · ctrl/cmd+z</div>
+      </div>
+      <div class="viewport-stage">
+        <div id="canvas-host"></div>
+        <div id="label-layer" aria-hidden="true"></div>
+      </div>
+      <div id="toast-host" class="toast-host"></div>
+    </main>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

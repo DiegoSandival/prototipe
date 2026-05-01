@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Hyper League</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee:wght@400&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="noise" aria-hidden="true"></div>
+
+    <main class="shell">
+        <header class="topbar glass">
+            <div class="title-wrap">
+                <p class="kicker">Simulacion Autonoma</p>
+                <h1>Emoji Hyper League</h1>
+            </div>
+            <div class="meta-wrap">
+                <span id="seasonText" class="pill">Temporada 1</span>
+                <span id="eventText" class="pill pulse">Evento: Cargando...</span>
+            </div>
+        </header>
+
+        <section class="arena glass">
+            <canvas id="arenaCanvas" aria-label="Arena 3D de emojis"></canvas>
+
+            <div class="hud">
+                <div class="hud-row">
+                    <span id="roundText">Ronda 1</span>
+                    <span id="aliveText">Activos 0</span>
+                    <span id="timerText">00:00</span>
+                </div>
+                <div class="hud-row muted">
+                    <span id="paceText">Ritmo: --</span>
+                    <span id="leaderText">Lider: --</span>
+                </div>
+            </div>
+
+            <div id="winnerBanner" class="winner-banner" aria-live="polite"></div>
+        </section>
+
+        <aside class="sidepanel">
+            <section class="card glass">
+                <h2>Escuadron IA</h2>
+                <div id="board" class="board"></div>
+            </section>
+
+            <section class="card glass logs-card">
+                <h2>Bitacora</h2>
+                <ol id="logFeed"></ol>
+            </section>
+        </aside>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

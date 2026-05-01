@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light;
+  --sky-top: #7ed3ff;
+  --sky-bottom: #fff1a8;
+  --panel: rgba(255, 251, 240, 0.88);
+  --panel-border: rgba(55, 66, 96, 0.14);
+  --text: #24324a;
+  --accent: #ff8c42;
+  --accent-strong: #ff5d2a;
+  --mint: #1ea896;
+  --shadow: 0 18px 40px rgba(36, 50, 74, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  height: 100%;
+  font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.8), transparent 32%),
+    linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
+  color: var(--text);
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  overflow: hidden;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100vw, 31rem);
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.9rem;
+  padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.9rem, env(safe-area-inset-bottom));
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.hud-card {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 1.1rem;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--panel-border);
+}
+
+.hud-card strong {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+}
+
+.hud-card-center {
+  text-align: center;
+}
+
+.hud-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.72;
+}
+
+.playfield-wrap {
+  position: relative;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+  border-radius: 1.8rem;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(42, 58, 87, 0.26);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.06)),
+    linear-gradient(180deg, #90dbff 0%, #ffe9a8 72%, #efb86d 100%);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.top-overlay {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0.85rem;
+}
+
+.brand-pill,
+.icon-button,
+.panel,
+.control-button {
+  pointer-events: auto;
+}
+
+.brand-pill {
+  padding: 0.6rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.icon-button {
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: var(--shadow);
+}
+
+.intro-overlay,
+.end-overlay {
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+  background: linear-gradient(180deg, rgba(15, 24, 40, 0.14), rgba(15, 24, 40, 0.38));
+}
+
+.hidden {
+  display: none;
+}
+
+.panel {
+  width: min(100%, 22rem);
+  padding: 1.25rem;
+  border-radius: 1.5rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.panel h1,
+.panel h2,
+.panel p {
+  margin: 0;
+}
+
+.panel h1,
+.panel h2 {
+  margin-top: 0.45rem;
+  font-size: clamp(1.7rem, 6vw, 2.3rem);
+  line-height: 1;
+}
+
+.panel p {
+  margin-top: 0.8rem;
+  line-height: 1.4;
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.mini-tips {
+  opacity: 0.8;
+  font-size: 0.92rem;
+}
+
+.primary-button,
+.control-button {
+  border: 0;
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow);
+  font-weight: 800;
+}
+
+.primary-button {
+  margin-top: 1rem;
+  width: 100%;
+  padding: 0.95rem 1rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  min-height: 0;
+}
+
+.control-button {
+  padding: 0.9rem 0.9rem;
+  min-height: 3.8rem;
+  color: white;
+  font-size: 1.05rem;
+}
+
+.control-button.fly {
+  background: linear-gradient(135deg, #007ea7, #00a8e8);
+}
+
+.control-button.poop {
+  background: linear-gradient(135deg, #9b6b43, #7c4f2d);
+}
+
+.control-button:active,
+.primary-button:active,
+.icon-button:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+@media (max-height: 760px) {
+  .app-shell {
+    gap: 0.6rem;
+  }
+
+  .hud-card {
+    padding: 0.58rem 0.7rem;
+  }
+
+  .hud-label {
+    font-size: 0.64rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .control-button {
+    min-height: 3.35rem;
+    font-size: 0.98rem;
+  }
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Survivor Arena</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bg-grid" aria-hidden="true"></div>
+
+    <main class="layout">
+        <section class="stage-wrap">
+            <canvas id="gameCanvas" aria-label="Arena de emojis"></canvas>
+
+            <div class="hud">
+                <div class="ribbon">
+                    <span id="roundText">Ronda 1</span>
+                    <span id="aliveText">En pie: 4</span>
+                    <span id="timerText">Tiempo: 0s</span>
+                </div>
+                <div class="ribbon">
+                    <span>Evento activo</span>
+                    <span id="eventText">Cargando...</span>
+                </div>
+            </div>
+
+            <div id="winnerBanner" role="status" aria-live="polite"></div>
+        </section>
+
+        <aside class="sidebar">
+            <section class="card">
+                <h2>Tablero IA</h2>
+                <div id="leaderboard"></div>
+            </section>
+
+            <section class="card">
+                <h2>Bitácora</h2>
+                <ol id="logFeed"></ol>
+            </section>
+        </aside>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
